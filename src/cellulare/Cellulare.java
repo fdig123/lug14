@@ -8,7 +8,6 @@ public class Cellulare {
 	public boolean spegni=false;
 	private double creditoDisponibile;
 	private int chiamateEffettuate = 0,tariffa;
-	public int[] tariffe = {10,7,12};
 	public String numero;
 	
 	
