@@ -56,31 +56,31 @@ public class Cellulare {
 	}
 	
 	public void impostaTariffa() {
-		System.out.println("Seleziona una di queste tariffe:\n1 10.00€: 500 minuti e 100Giga\n2 7€: 100 minuti e 50Giga\n3 12€: 1000 minuti e 200Giga");
+		System.out.println("Seleziona una di queste tariffe:\n1 15.00€: 500 minuti e 100Giga\n2 5€: 100 minuti e 50Giga\n3 25€: 1000 minuti e 200Giga");
 		int varTariffa= input.nextInt();
 		switch(varTariffa) {
 		case 1:
-			if(creditoDisponibile>=10) {
+			if(creditoDisponibile>=15) {
 			tariffa=1;
-			creditoDisponibile-=10;
+			creditoDisponibile-=15;
 			System.out.println("Tariffa selezionata con successo");
 			}else {
 				System.out.println("Non hai abbastanza denaro");
 			}
 			break;
 		case 2:
-			if(creditoDisponibile>=7) {
+			if(creditoDisponibile>=5) {
 				tariffa=2;
-				creditoDisponibile-=7;
+				creditoDisponibile-=5;
 				System.out.println("Tariffa selezionata con successo");
 				}else {
 					System.out.println("Non hai abbastanza denaro");
 				}
 			break;
 		case 3: 
-			if(creditoDisponibile>=12) {
+			if(creditoDisponibile>=25) {
 				tariffa=3;
-				creditoDisponibile-=12;
+				creditoDisponibile-=25;
 				System.out.println("Tariffa selezionata con successo");
 				}else {
 					System.out.println("Non hai abbastanza denaro");
