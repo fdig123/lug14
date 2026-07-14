@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 
 public class Cellulare {
-	public int selettore;
+	public int selettore,varTariffa=0;
 	public boolean spegni=false;
 	private double creditoDisponibile,tariffa;
 	private int chiamateEffettuate = 0;
@@ -73,11 +73,13 @@ public class Cellulare {
 			break;
 		default:
 			System.out.println("Errore");
+			varTariffa=0;
 		}
 		
 	}
 	
 	public void chiamata() {
+		if(varTariffa!=0) {
 		System.out.print("Quanto vuoi stare in chiamata?");
 		int minChiamata= input.nextInt();
 		if(minChiamata<=0) {
@@ -100,6 +102,9 @@ public class Cellulare {
 	}else{
 		System.out.println("Errore nella digitazione del numero");
 	}
+		}
+		}else {
+			System.out.println("Non hai selezionato nessuna tariffa");
 		}
 		}
 		
