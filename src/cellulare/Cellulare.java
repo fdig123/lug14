@@ -6,10 +6,10 @@ import java.util.Scanner;
 public class Cellulare {
 	public int selettore;
 	public boolean spegni=false;
-	private double creditoDisponibile;
-	private int chiamateEffettuate = 0,tariffa;
+	private double creditoDisponibile,tariffa;
+	private int chiamateEffettuate = 0;
 	public String numero;
-	
+	public double centesimi,minuti;
 	
 	Scanner input = new Scanner(System.in);
 	
@@ -56,58 +56,53 @@ public class Cellulare {
 	}
 	
 	public void impostaTariffa() {
-		System.out.println("Seleziona una di queste tariffe:\n1 15.00€: 500 minuti e 100Giga\n2 5€: 100 minuti e 50Giga\n3 25€: 1000 minuti e 200Giga");
+		System.out.println("Scegli una tariffa:\n1 10 centesimi/ 1 minuto\n2 20 centesimi/ 3 minuti\n3 40 centesimi / 5 minuti");
 		int varTariffa= input.nextInt();
 		switch(varTariffa) {
 		case 1:
-			if(creditoDisponibile>=15) {
-			tariffa=1;
-			creditoDisponibile-=15;
-			System.out.println("Tariffa selezionata con successo");
-			}else {
-				System.out.println("Non hai abbastanza denaro");
-			}
+			centesimi=0.10;
+			minuti=1;
 			break;
 		case 2:
-			if(creditoDisponibile>=5) {
-				tariffa=2;
-				creditoDisponibile-=5;
-				System.out.println("Tariffa selezionata con successo");
-				}else {
-					System.out.println("Non hai abbastanza denaro");
-				}
+			centesimi=0.20;
+			minuti=3;
 			break;
-		case 3: 
-			if(creditoDisponibile>=25) {
-				tariffa=3;
-				creditoDisponibile-=25;
-				System.out.println("Tariffa selezionata con successo");
-				}else {
-					System.out.println("Non hai abbastanza denaro");
-				}
+		case 3:
+			centesimi=0.40;
+			minuti=5;
 			break;
 		default:
-			System.out.println("ERRORE");
+			System.out.println("Errore");
 		}
+		
 	}
 	
 	public void chiamata() {
-		if(tariffa!=0) {
+		System.out.print("Quanto vuoi stare in chiamata?");
+		int minChiamata= input.nextInt();
+		if(minChiamata<=0) {
+			System.out.println("I minuti non possono essere negativi o 0");
+		}else {
+			tariffa=(minChiamata*centesimi)/minuti;
 			input.nextLine();
 		System.out.print("Inserire il numero di telefono: ");
 		String numero = input.nextLine();
 		int numeroDiTelefono = numero.length();
 		if(numeroDiTelefono <=15 && numeroDiTelefono>=11) {
+			if(tariffa<=creditoDisponibile) {
+			creditoDisponibile-=tariffa;
 		chiamateEffettuate++;
 		System.out.println("Chiamata effettuata");
+			}else {
+			System.out.println("Chiamata interrotta, credito azzerato");
+			creditoDisponibile=0;
+		}
 	}else{
 		System.out.println("Errore nella digitazione del numero");
 	}
-		}else {
-			System.out.println("Credito insufficiente, ricarica e seleziona una tariffa");
+		}
 		}
 		
-	}
 	public void visualizzaCredito() {
 		System.out.println("Il tuo credito è di: "+creditoDisponibile+"€");
 	}
